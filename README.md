@@ -105,7 +105,7 @@ GROUP67_CENG313/
 
 The `assignment2_solution.ipynb` notebook contains the completed proposed solution, molecular feature engineering workflow, model evaluation experiments, Kaggle submission results, and comparison with Assignment 1 baselines. Reusable code is maintained in the `src/` directory.
 
-## How to Run
+## How to Run (Assignment 1 and Assignment 2) 
 
 1. Open `assignment1_eda_baseline.ipynb` in Google Colab.
 2. **Kaggle API access:** save your Kaggle API token in Colab's *Secrets* tab (key icon in the left panel) under the name `KAGGLE_API_TOKEN` and enable notebook access. The notebook reads it with `userdata.get()`. Do not upload or commit `kaggle.json`.
@@ -115,6 +115,18 @@ The `assignment2_solution.ipynb` notebook contains the completed proposed soluti
    - run the EDA and train and evaluate the baseline models.
 
 Requirements: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn` (all preinstalled on Colab).
+
+
+### Assignment 2
+
+1. Open `assignment2_solution.ipynb` in Google Colab.
+2. Add your Kaggle API token to Colab Secrets using the key name `CENG313KEY'` and enable notebook access. The trailing apostrophe is part of the Secret name.
+3. Connect Google Drive when prompted. The notebook creates the project directories under `MyDrive/CENG313_Polymer_Project`.
+4. The notebook downloads the competition datasets using the Kaggle API and stores intermediate data, models, and results in Google Drive.
+5. Execute the notebook cells in order.
+
+Do not upload Kaggle credentials or private tokens to GitHub.
+
 
 ## Assignment 2 – Proposed Solution
 
