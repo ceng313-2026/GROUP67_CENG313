@@ -23,7 +23,7 @@ The goal of the competition is to predict five physical properties of polymers d
 | :--- | :--- | :--- |
 | `Tg` | Glass transition temperature | °C |
 | `FFV` | Fractional free volume | dimensionless |
-| `Tc` | Crystallization temperature | °C |
+| `Tc` | Thermal conductivity | W/(m·K) |
 | `Density` | Polymer density | g/cm³ |
 | `Rg` | Radius of gyration | Å |
 
