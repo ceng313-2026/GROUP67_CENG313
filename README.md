@@ -88,7 +88,7 @@ Evaluation on the 20% held-out split, separately for each target (lower is bette
 - The SMILES length alone is a weak feature: compared with the mean predictor, the best model reduces MAE by only about 4.8% for `Tg`, 3.7% for `FFV` and 7.7% for `Rg`. The largest gain is for `Tc` (about 15.7%, Random Forest).
 - For `Density`, neither Linear Regression nor Random Forest beats the mean predictor, which means that chain length carries almost no information about density.
 - Random Forest has a lower MAE but a higher RMSE than the dummy model for `Density` and `Rg`. This suggests that it overfits the small labeled sets and makes some large errors.
-- These results show that a string-length feature is not enough. For Assignment 2 we plan to use chemically meaningful features (e.g. RDKit molecular descriptors and fingerprints), stronger models, and a metric that follows the competition's weighted MAE.
+- These results show the limitations of using only SMILES string length as a molecular representation. In Assignment 2, we investigated chemically meaningful molecular descriptors and fingerprints, target-specific regression models, supplementary datasets, and the competition's weighted MAE metric.
 
 ## Repository Structure
 
@@ -103,7 +103,7 @@ GROUP67_CENG313/
     └── utils.py       # plots and helper functions
 ```
 
-`assignment2_solution.ipynb` will be added for Assignment 2. Reusable code lives in `src/` and is imported by the notebooks.
+The `assignment2_solution.ipynb` notebook contains the completed proposed solution, molecular feature engineering workflow, model evaluation experiments, Kaggle submission results, and comparison with Assignment 1 baselines. Reusable code is maintained in the `src/` directory.
 
 ## How to Run
 
@@ -115,6 +115,185 @@ GROUP67_CENG313/
    - run the EDA and train and evaluate the baseline models.
 
 Requirements: `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn` (all preinstalled on Colab).
+
+## Assignment 2 – Proposed Solution
+
+### 1. Project Objective
+
+The objective of Assignment 2 was to develop and evaluate a machine learning solution for predicting five polymer properties from their molecular structures represented as SMILES strings.
+
+Unlike the simple SMILES-length representation used in Assignment 1, the proposed solution uses chemically meaningful molecular descriptors and fingerprints generated with RDKit.
+
+The five prediction targets are:
+
+- Tg: Glass transition temperature
+- FFV: Fractional free volume
+- Tc: Thermal conductivity
+- Density: Polymer density
+- Rg: Radius of gyration
+
+The official competition metric is weighted Mean Absolute Error (wMAE), where lower values indicate better performance.
+
+### 2. Molecular Feature Engineering
+
+RDKit was used to convert SMILES strings into molecular structures and numerical feature representations.
+
+The base feature matrix combines:
+
+- 35 molecular descriptors representing physicochemical and structural properties.
+- 2,048-bit Morgan fingerprints generated with radius 2.
+
+This produces 2,083 base features per molecule.
+
+Additional fingerprints were generated to capture complementary molecular structure information:
+
+- MACCS fingerprints: 167 features.
+- AtomPair fingerprints: 2,048 features.
+- TopologicalTorsion fingerprints: 2,048 features.
+
+#### Target-Specific Feature Selection
+
+Different additional fingerprints were selected for each prediction target.
+
+| Target | Additional Fingerprint | Total Input Features |
+|---|---|---:|
+| Tg | TopologicalTorsion | 4,131 |
+| FFV | MACCS | 2,250 |
+| Tc | MACCS | 2,250 |
+| Density | AtomPair | 4,131 |
+| Rg | MACCS | 2,250 |
+
+The selected fingerprint for each target was concatenated with the base Morgan feature matrix.
+
+### 3. Supplementary Data and Leakage Prevention
+
+Supplementary polymer datasets were evaluated to increase the number of available labeled samples.
+
+The final supplementary data selection was:
+
+| Target | Main Labeled Samples | Supplementary Samples | Total |
+|---|---:|---:|---:|
+| Tg | 511 | 46 | 557 |
+| FFV | 7,030 | 859 | 7,889 |
+| Tc | 737 | 120 | 857 |
+| Density | 613 | 0 | 613 |
+| Rg | 614 | 0 | 614 |
+
+Supplementary data was used selectively according to target availability and data quality.
+
+Canonical SMILES representations were used to identify equivalent molecular structures and reduce the risk of molecular structure leakage.
+
+Three FFV supplementary samples overlapping with Kaggle test structures were removed before the final training workflow.
+
+Missing target measurements were preserved. Each model was trained only on samples with an available measurement for its corresponding target.
+
+### 4. Validation Strategy
+
+A common development and holdout split was used for model development and evaluation:
+
+| Split | Number of Samples |
+|---|---:|
+| Development Set | 6,378 |
+| Holdout Set | 1,595 |
+| Total | 7,973 |
+
+The holdout structures were kept separate from model training.
+
+Candidate model configurations were evaluated using five-fold cross-validation on development data. Final candidate models were assessed on the common holdout set using the competition's weighted MAE metric.
+
+Target-level MAE and RMSE were also examined.
+
+A paired bootstrap analysis was conducted to investigate the uncertainty of the performance difference between the baseline and enhanced strategies.
+
+### 5. Model Development
+
+Several regression algorithms were evaluated, including:
+
+- Dummy Regressor
+- Ridge Regression
+- Random Forest
+- Extra Trees
+- Histogram-based Gradient Boosting
+
+Separate models were selected for the five polymer properties rather than forcing a single algorithm and feature representation to predict all targets.
+
+The final target-specific model families included Extra Trees and Histogram-based Gradient Boosting. Their configurations and feature dimensions are documented in the Assignment 2 notebook.
+
+### 6. Experimental Results
+
+#### 6.1 Assignment 1 Baseline Results on the Common Holdout
+
+The three original Assignment 1 baseline models were re-evaluated using the same development and holdout IDs.
+
+| Model | Holdout wMAE |
+|---|---:|
+| Dummy Regressor | 0.070422 |
+| Linear Regression | 0.068057 |
+| Random Forest | 0.067680 |
+
+Random Forest achieved the best result among the Assignment 1 baseline models.
+
+#### 6.2 Assignment 2 Model Comparison
+
+The Morgan baseline and selected enhanced strategy were evaluated on the same holdout set.
+
+| Strategy | Holdout wMAE |
+|---|---:|
+| Morgan Baseline | 0.02762672 |
+| Selected Enhanced | 0.02773685 |
+
+The Morgan baseline reduced the holdout error by approximately 59.18% compared with the best Assignment 1 baseline.
+
+However, the selected enhanced strategy produced approximately 0.40% higher error than the Morgan baseline.
+
+#### 6.3 Target-Level Performance Analysis
+
+| Target | Morgan Baseline MAE | Enhanced Model MAE |
+|---|---:|---:|
+| Tg | 50.33365 | 51.28694 |
+| FFV | 0.00654 | 0.00607 |
+| Tc | 0.02992 | 0.02943 |
+| Density | 0.04477 | 0.04543 |
+| Rg | 1.43601 | 1.50525 |
+
+The enhanced models improved FFV and Tc predictions, while slightly higher errors were observed for Tg, Density, and Rg.
+
+This indicates that target-specific fingerprint selection can improve individual predictions, but does not necessarily improve the overall weighted metric.
+
+#### 6.4 Paired Bootstrap Analysis
+
+A paired bootstrap analysis was used to investigate the reliability of the performance difference.
+
+- Observed wMAE difference: 0.00011013
+- 95% confidence interval: [-0.00065920, 0.00089216]
+- Probability that the enhanced strategy performs better: 38.99%
+
+The confidence interval includes zero. Therefore, the experiments do not provide strong statistical evidence that the enhanced strategy is superior to the Morgan baseline.
+
+#### 6.5 Kaggle Late Submission
+
+The final five-target models were used to generate predictions in a Kaggle Notebook.
+
+Since the competition was closed, the final submission was evaluated using Kaggle's Late Submission mechanism.
+
+| Metric | Score |
+|---|---:|
+| Public Score | 0.07622 |
+| Private Score | 0.09534 |
+
+These are late-submission scores and do not represent an official leaderboard ranking.
+
+### 7. Discussion and Conclusion
+
+The results demonstrate that chemically meaningful molecular representations provide a substantial improvement over the simple SMILES-length baseline.
+
+The Assignment 2 Morgan baseline achieved the best overall holdout performance among the evaluated approaches.
+
+Although the target-specific enhanced models improved FFV and Tc predictions, their overall weighted MAE was slightly higher than the Morgan baseline. The paired bootstrap analysis also did not establish a statistically conclusive improvement.
+
+These findings highlight the importance of consistent validation, data leakage prevention, target-specific analysis, and statistical evaluation.
+
+The project produced five target-specific regression models, a reusable molecular feature extraction workflow, an independent holdout evaluation, and a Kaggle late submission.
 
 ## Progress Log
 
