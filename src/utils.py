@@ -14,7 +14,7 @@ def plot_target_distributions(df):
     
     plt.subplot(1, 2, 2)
     sns.histplot(df['Tc'].dropna(), kde=True, color='red', bins=30)
-    plt.title('Tc (Melting Temp) Dağılımı')
+    plt.title('Tc (Thermal Conductivity) Distribution')
     
     plt.tight_layout()
     plt.show()
