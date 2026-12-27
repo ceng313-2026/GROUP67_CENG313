@@ -308,14 +308,23 @@ The project produced five target-specific regression models, a reusable molecula
 
 ## Kaggle Submission History
 
-| Date | Submission | Notebook / model | Score |
-| :--- | :--- | :--- | :--- |
-| – | – | – | – |
+The final Assignment 2 solution was evaluated through Kaggle's Late Submission mechanism because the competition was already closed.
 
-No Kaggle submissions were made for Assignment 1. The competition is closed, so models are evaluated with the held-out split described above.
+| Date | Assignment | Submission | Evaluation Type | Public wMAE | Private wMAE | Status |
+|---|---|---|---|---:|---:|---|
+| 27 December 2026 | Assignment 2 | Final Five-Target Model | Late Submission | 0.07622 | 0.09534 | Scored – Not ranked |
 
-## Notes
+### Submission Details
 
-- All code in this repository was written by the group member. No Kaggle notebooks or cells were copied.
-- Data files and credentials are excluded through `.gitignore`.
+- Competition: [NeurIPS – Open Polymer Prediction 2025](https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025)
+- Submission method: Kaggle Notebook / Late Submission
+- Predicted targets: Tg, FFV, Tc, Density, Rg
+- Evaluation metric: Weighted Mean Absolute Error (wMAE)
+- Public Score: 0.07622
+- Private Score: 0.09534
 
+Lower wMAE values indicate better predictive performance. Since the competition was closed, this late submission received Public and Private scores but no official leaderboard ranking.
+
+Assignment 1 baseline models were evaluated using the common held-out dataset instead of a separate Kaggle submission.
+
+Submission history can be viewed on the [Kaggle Submissions page](https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/submissions).
