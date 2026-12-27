@@ -218,3 +218,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Kaggle credentials and environment files
+.kaggle/
+kaggle.json
+.env
+.env.*
+
+# Local datasets and generated artifacts
+data/
+results/
+models/
+*.joblib
+*.pkl
+*.pickle
+*.npz
+*.npy
+*.parquet
+
+# Operating system files
+.DS_Store
