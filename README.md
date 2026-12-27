@@ -295,16 +295,21 @@ These findings highlight the importance of consistent validation, data leakage p
 
 The project produced five target-specific regression models, a reusable molecular feature extraction workflow, an independent holdout evaluation, and a Kaggle late submission.
 
+
 ## Progress Log
 
 | Date | Work done |
 | :--- | :--- |
-| TODO | Repository created, competition selected |10/11/2026
-| TODO | Data loading (`data.py`) and EDA functions (`utils.py`) |11/11/2026
-| TODO | First baseline model (`models.py`) |12/11/2026
-| 12 /11 / 2026 | Fixed the target imputation data leakage; implemented Dummy, Linear and Random Forest baselines for all five targets |
-| 12 /11 /  2026 | Replaced manual `kaggle.json` upload with Colab Secrets |
-| 12 /11 / 2026 | Updated README; repository prepared for transfer to `ceng313-2026` and tag `assignment1` |
+| 10 Nov 2026 | Created the repository and selected the Kaggle competition. |
+| 11 Nov 2026 | Implemented data loading and exploratory data analysis utilities. |
+| 12 Nov 2026 | Implemented baseline models and corrected target-label handling to prevent data leakage. |
+| 12 Nov 2026 | Evaluated Dummy Regressor, Linear Regression and Random Forest models for all five targets. |
+| 12 Nov 2026 | Configured Kaggle API access using Google Colab Secrets. |
+| 12 Nov 2026 | Updated project documentation and prepared the repository for the course organization and Assignment 1 milestone. |
+| 25–26 Dec 2026 | Developed molecular feature engineering using RDKit descriptors and molecular fingerprints. |
+| 26–27 Dec 2026 | Evaluated target-specific models using a common holdout set and conducted paired bootstrap analysis. |
+| 27 Dec 2026 | Generated and evaluated the final five-target Kaggle Late Submission. |
+| 27 Dec 2026 | Finalized the Assignment 2 notebook and documented experimental results and Kaggle scores. |
 
 ## Kaggle Submission History
 
